@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub from Zero, with AI</title><meta name="description" content="Unofficial English adaptation of a beginner's GitHub guide by Yari (亚里).">
+<style>
+:root{color-scheme:light dark;--bg:#fbfcfb;--ink:#17211c;--dim:#56635c;--line:#d5ddd8;--rail:#2c8a57;--link:#1b6b42;--code:#eef3f0;--add:#e2f4e9;--addt:#17603a;--del:#fbe8e6;--delt:#9a2f26}
+@media(prefers-color-scheme:dark){:root{--bg:#121815;--ink:#e4ebe7;--dim:#9daba4;--line:#2d3832;--rail:#4fb37e;--link:#7bd3a3;--code:#1b2420;--add:#173526;--addt:#9be0ba;--del:#3d201d;--delt:#f3aca4}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Noto Sans SC",sans-serif}
+main,header,nav{max-width:860px;margin:0 auto;padding:0 20px 0 48px}
+header{padding-top:56px}h1{font-size:clamp(2.3rem,9vw,4rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 20px;text-wrap:balance}
+header p{max-width:38em;margin:0 0 12px;font-size:1.1rem}header .by{color:var(--dim);font-size:1rem}
+nav{margin-top:32px}nav ol{list-style:none;margin:0;padding:16px 0;border-block:1px solid var(--line);columns:2 260px;column-gap:32px}nav a{display:block;padding:5px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+a{color:var(--link);text-underline-offset:3px;overflow-wrap:anywhere}:focus-visible{outline:3px solid var(--rail);outline-offset:3px}
+main{padding-top:24px;padding-bottom:64px}
+section{position:relative;padding:28px 0 20px;scroll-margin-top:8px}
+section::before{content:"";position:absolute;left:-27px;top:0;bottom:0;width:3px;background:var(--rail)}
+section:first-child::before{top:46px}section:last-child::before{bottom:auto;height:46px}
+section::after{content:"";position:absolute;left:-34px;top:39px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:4px solid var(--rail)}
+h2{font-size:1.65rem;line-height:1.25;letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}
+p,ol,ul{max-width:42em}p{margin:0 0 14px}main ol,main ul{padding-left:1.3em;margin:0 0 16px}li{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:6px 0 20px;font-size:.95rem}th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+thead th{color:var(--dim);font-weight:600;font-size:.88rem}tbody th{font-weight:650;width:25%}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.signs td{padding-left:12px}.signs td:nth-child(2){background:var(--add);color:var(--addt)}.signs td:nth-child(3){background:var(--del);color:var(--delt)}
+.code{position:relative;margin:6px 0 20px;background:var(--code);border-radius:8px}.code pre{margin:0;padding:52px 16px 16px;white-space:pre-wrap;overflow-wrap:anywhere}.code code{background:none;padding:0;font-size:.86rem;line-height:1.6}
+.copy{position:absolute;top:6px;right:6px;min-height:40px;padding:0 14px;font:600 .88rem system-ui,sans-serif;color:var(--link);background:var(--bg);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+summary{cursor:pointer;padding:8px 0;color:var(--link)}.lic{white-space:pre-wrap;font-size:.8rem;line-height:1.5}
+@media(max-width:640px){header,main,nav{padding-left:44px;padding-right:16px}
+.stack,.stack tbody,.stack tr,.stack th,.stack td,.facts,.facts tbody,.facts tr,.facts th,.facts td{display:block;width:auto}.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tr{padding:12px 0;border-bottom:1px solid var(--line)}tbody th,td{border:0;padding:2px 0}tbody th{font-size:1.02rem}
+.stack:not(.signs) td[data-label]::before{content:attr(data-label);display:block;color:var(--dim);font-size:.84rem;margin-top:5px}
+.signs td{padding:7px 10px;margin-top:4px}.signs td::before{content:attr(data-label) ": ";font-weight:650}.facts th{color:var(--dim);font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav,.copy{display:none}.code pre{padding-top:16px}}
+</style></head><body>
+<header><h1>GitHub from Zero, with AI</h1><p>For people who don't write code and want an AI agent to handle GitHub for them.</p>
+<p class="by">Unofficial, condensed English adaptation of a guide by <strong lang="zh">亚里</strong> (Yari). <a href="https://yari.lol/github-from-zero-with-ai/">Read the original in Chinese</a></p></header>
+<nav aria-label="Contents"><ol><li><a href="#source-and-credit">Source and credit</a></li><li><a href="#the-core-habit">The core habit</a></li><li><a href="#key-terms">Key terms</a></li><li><a href="#1-judge-a-project-before-using-it">Judge a project before using it</a></li><li><a href="#2-download-the-right-thing">Download the right thing</a></li><li><a href="#3-publish-a-page">Publish a page</a></li><li><a href="#4-save-and-undo">Save and undo</a></li><li><a href="#5-protect-secrets">Protect secrets</a></li><li><a href="#6-change-things-safely-with-branches-and-prs">Change things safely with branches and PRs</a></li><li><a href="#7-give-the-ai-standing-rules">Give the AI standing rules</a></li><li><a href="#8-build-on-someone-else-s-work">Build on someone else's work</a></li><li><a href="#start-today">Start today</a></li><li><a href="#keep-learning">Keep learning</a></li></ol></nav>
+<main><section id="source-and-credit"><h2>Source and credit</h2>
+<p>The ideas, structure, and prompts here come from Yari. This repository is an English adaptation, not original work.</p>
+<table class="stack">
+<thead>
+<tr>
+<th scope="col"></th>
+<th scope="col"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Original author</th>
+<td data-label="">亚里 (Yari), <a href="https://github.com/Yari-tuber">@Yari-tuber</a></td>
+</tr>
+<tr>
+<th scope="row">Original article</th>
+<td data-label=""><a href="https://yari.lol/github-from-zero-with-ai/">《GitHub 到底怎么用？从零到让 AI 替你干活》</a>, 亚里的博客 (Yari's Blog), December 24, 2026, in Chinese</td>
+</tr>
+<tr>
+<th scope="row">Adapted from</th>
+<td data-label=""><a href="https://github.com/Yari-tuber/github-guide">Yari-tuber/github-guide</a>, Yari's companion handbook, MIT License, commit <code>9fa65db</code></td>
+</tr>
+<tr>
+<th scope="row">Demo project</th>
+<td data-label=""><a href="https://github.com/Yari-tuber/first-commit-mv">Yari-tuber/first-commit-mv</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>What changed:</strong> translated into English, shortened, and reorganized. Screenshots, the project list, and the keyboard shortcuts are left out. The text is based on the MIT-licensed handbook. The blog article is linked, not reproduced.</p>
+<p>Yari has not reviewed or endorsed this version. Any mistakes in it are the adapter's.</p>
+</section><section id="the-core-habit"><h2>The core habit</h2>
+<p>For every task, know three things: <strong>where to look, what to tell the AI, and how to check the result.</strong></p>
+<table class="stack">
+<thead>
+<tr>
+<th scope="col">Goal</th>
+<th scope="col">Where to look</th>
+<th scope="col">What to tell the AI</th>
+<th scope="col">How to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Understand a project</th>
+<td data-label="Where to look">README</td>
+<td data-label="What to tell the AI">"What does this do? What do I need? Will it run on my computer?"</td>
+<td data-label="How to check">Compare with the opening lines of the README</td>
+</tr>
+<tr>
+<th scope="row">Decide whether you can use it</th>
+<td data-label="Where to look">License, latest update</td>
+<td data-label="What to tell the AI">"Read the README and license. Can I modify this and use it commercially? Any risks?"</td>
+<td data-label="How to check">Find the relevant line in the license yourself</td>
+</tr>
+<tr>
+<th scope="row">Find a tool</th>
+<td data-label="Where to look">Search, Trending</td>
+<td data-label="What to tell the AI">"I want a free tool that does ___. Give me three search terms and compare the top three projects."</td>
+<td data-label="How to check">Check stars, last update, and license</td>
+</tr>
+<tr>
+<th scope="row">Pick an installer</th>
+<td data-label="Where to look">Releases</td>
+<td data-label="What to tell the AI">"I'm on Windows. Which of these files do I need?"</td>
+<td data-label="How to check">Download only from the project's own page</td>
+</tr>
+<tr>
+<th scope="row">Install an AI skill</th>
+<td data-label="Where to look">Repository URL</td>
+<td data-label="What to tell the AI">"Read it first and tell me what it will do on my computer. Install only after I agree."</td>
+<td data-label="How to check">Ask where it was installed, then run a tiny example</td>
+</tr>
+<tr>
+<th scope="row">Fix an error</th>
+<td data-label="Where to look">Issues, filtered to closed</td>
+<td data-label="What to tell the AI">"Has anyone hit this before? How was it solved? Don't run commands posted by strangers yet."</td>
+<td data-label="How to check">Know what a command does before running it</td>
+</tr>
+<tr>
+<th scope="row">Publish a web page</th>
+<td data-label="Where to look">Settings → Pages</td>
+<td data-label="What to tell the AI">"Create a public repository, upload this folder, turn on GitHub Pages, and give me the URL."</td>
+<td data-label="How to check">Open it on your phone</td>
+</tr>
+<tr>
+<th scope="row">Save or undo a version</th>
+<td data-label="Where to look">Commits</td>
+<td data-label="What to tell the AI">"Commit this with a clear message" or "Go back to the previous version and push that too."</td>
+<td data-label="How to check">Look at the newest commit</td>
+</tr>
+<tr>
+<th scope="row">Protect secrets</th>
+<td data-label="Where to look">Public or private setting</td>
+<td data-label="What to tell the AI">"Before pushing, check for keys, passwords, and phone numbers. Stop if you find any."</td>
+<td data-label="How to check">Review the list of files being sent</td>
+</tr>
+<tr>
+<th scope="row">Assign work</th>
+<td data-label="Where to look">Issues</td>
+<td data-label="What to tell the AI">"Look at issue #2 and find the cause."</td>
+<td data-label="How to check">Close each issue when it is done</td>
+</tr>
+<tr>
+<th scope="row">Experiment safely</th>
+<td data-label="Where to look">Pull requests</td>
+<td data-label="What to tell the AI">"Fix it on a branch and open a PR that closes the issue when merged."</td>
+<td data-label="How to check">See which files changed</td>
+</tr>
+<tr>
+<th scope="row">Set rules for AI</th>
+<td data-label="Where to look">AGENTS.md, Actions</td>
+<td data-label="What to tell the AI">"Write an AGENTS.md: use a branch, open a PR for me to review, never upload passwords."</td>
+<td data-label="How to check">Look for the green check beside the commit</td>
+</tr>
+<tr>
+<th scope="row">Adapt someone's project</th>
+<td data-label="Where to look">Fork</td>
+<td data-label="What to tell the AI">"Copy this project to my account and change ___."</td>
+<td data-label="How to check">Confirm that the license allows changes</td>
+</tr>
+</tbody>
+</table>
+</section><section id="key-terms"><h2>Key terms</h2>
+<table class="stack">
+<thead>
+<tr>
+<th scope="col">Term</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Git</th>
+<td data-label="Meaning">Software on your computer that records each version of your files</td>
+</tr>
+<tr>
+<th scope="row">GitHub</th>
+<td data-label="Meaning">A website that hosts Git projects so people can share and work on them</td>
+</tr>
+<tr>
+<th scope="row">Repository (repo)</th>
+<td data-label="Meaning">One project: its files and their history</td>
+</tr>
+<tr>
+<th scope="row">Commit</th>
+<td data-label="Meaning">A recorded set of changes</td>
+</tr>
+<tr>
+<th scope="row">Push / Pull</th>
+<td data-label="Meaning">Send commits to GitHub / bring new ones down</td>
+</tr>
+<tr>
+<th scope="row">Branch</th>
+<td data-label="Meaning">A separate line of work that leaves <code>main</code> untouched</td>
+</tr>
+<tr>
+<th scope="row">Pull request (PR)</th>
+<td data-label="Meaning">A request to review changes and merge them</td>
+</tr>
+<tr>
+<th scope="row">Merge</th>
+<td data-label="Meaning">Combine a branch into another, usually <code>main</code></td>
+</tr>
+<tr>
+<th scope="row">Conflict</th>
+<td data-label="Meaning">Two sides changed the same lines, so you must choose</td>
+</tr>
+<tr>
+<th scope="row">Fork</th>
+<td data-label="Meaning">Your own copy of someone else's repository</td>
+</tr>
+<tr>
+<th scope="row">Release</th>
+<td data-label="Meaning">A packaged version, ready to download</td>
+</tr>
+<tr>
+<th scope="row">Issue</th>
+<td data-label="Meaning">A bug report, suggestion, or task</td>
+</tr>
+</tbody>
+</table>
+</section><section id="1-judge-a-project-before-using-it"><h2>1. Judge a project before using it</h2>
+<table class="stack signs">
+<thead>
+<tr>
+<th scope="col">Check</th>
+<th scope="col">Good sign</th>
+<th scope="col">Warning sign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Last update</th>
+<td data-label="Good sign">Within days or months</td>
+<td data-label="Warning sign">Untouched for a year or two</td>
+</tr>
+<tr>
+<th scope="row">Star growth</th>
+<td data-label="Good sign">Gradual</td>
+<td data-label="Warning sign">A sudden overnight spike</td>
+</tr>
+<tr>
+<th scope="row">Issues</th>
+<td data-label="Good sign">Questions get answers</td>
+<td data-label="Warning sign">Errors pile up without replies</td>
+</tr>
+<tr>
+<th scope="row">Download source</th>
+<td data-label="Good sign">The project's own Releases</td>
+<td data-label="Warning sign">File lockers, mirrors, links in comments</td>
+</tr>
+<tr>
+<th scope="row">Archive</th>
+<td data-label="Good sign">Opens normally</td>
+<td data-label="Warning sign">Needs a password: don't download it</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Public does not mean free to reuse.</strong> Check the license:</p>
+<table class="stack">
+<thead>
+<tr>
+<th scope="col">License</th>
+<th scope="col">Can you use it?</th>
+<th scope="col">Remember</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">MIT</th>
+<td data-label="Can you use it?">Yes, including commercially</td>
+<td data-label="Remember">Keep the copyright and license notice</td>
+</tr>
+<tr>
+<th scope="row">Apache-2.0</th>
+<td data-label="Can you use it?">Yes, including commercially</td>
+<td data-label="Remember">Keep the notices and state what you changed</td>
+</tr>
+<tr>
+<th scope="row">GPL-3.0</th>
+<td data-label="Can you use it?">Yes, and you may modify it</td>
+<td data-label="Remember">If you distribute a modified version, release it under the same license</td>
+</tr>
+<tr>
+<th scope="row">AGPL-3.0</th>
+<td data-label="Can you use it?">Yes, and you may modify it</td>
+<td data-label="Remember">Like the GPL, but also covers offering a modified version over a network</td>
+</tr>
+<tr>
+<th scope="row">Unlicense / CC0</th>
+<td data-label="Can you use it?">Yes</td>
+<td data-label="Remember">Attribution is not required</td>
+</tr>
+<tr>
+<th scope="row">None, or "All rights reserved"</th>
+<td data-label="Can you use it?">Don't assume so</td>
+<td data-label="Remember">Rights stay with the author; ask first</td>
+</tr>
+</tbody>
+</table>
+<p>This is a quick guide, not legal advice.</p>
+</section><section id="2-download-the-right-thing"><h2>2. Download the right thing</h2>
+<table class="stack">
+<thead>
+<tr>
+<th scope="col">You want</th>
+<th scope="col">Go to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Software</th>
+<td data-label="Go to"><strong>Releases → Assets</strong>, then the file for your system</td>
+</tr>
+<tr>
+<th scope="row">Documents, recipes, or prompts</th>
+<td data-label="Go to"><strong>Code → Download ZIP</strong></td>
+</tr>
+<tr>
+<th scope="row">An AI skill or a source-only project</th>
+<td data-label="Go to">Give the repository URL to an AI agent that can work with your files</td>
+</tr>
+</tbody>
+</table>
+<p>"Source code" under Releases is not an installer.</p>
+<p>Before installing a skill, ask:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code class="language-text">Read this project's README and scripts first. Tell me what it will do on my
+computer, whether it needs the internet, and whether it costs money.
+Install it only after I agree:
+&lt;repository URL&gt;
+</code></pre></div>
+</section><section id="3-publish-a-page"><h2>3. Publish a page</h2>
+<ol>
+<li>Create a <strong>public</strong> repository. On a free account, Pages needs one.</li>
+<li>Upload the files <em>inside</em> your folder, not the folder itself.</li>
+<li>Open <strong>Settings → Pages</strong> and choose <strong>Deploy from a branch</strong>, <code>main</code>, <code>/(root)</code>. Save.</li>
+<li>Wait a few minutes, then open <code>https://&lt;username&gt;.github.io/&lt;repository&gt;/</code>.</li>
+</ol>
+<p>If you see a 404, check that the deployment has finished, the repository is public, and the home page is named <code>index.html</code> in lowercase at the top level.</p>
+<p>Open the live page yourself. An AI saying "done" may only mean that the files exist.</p>
+</section><section id="4-save-and-undo"><h2>4. Save and undo</h2>
+<p>Say <strong>"commit"</strong>, not "save". A commit stays on your computer until you <strong>push</strong> it.</p>
+<table class="stack">
+<thead>
+<tr>
+<th scope="col">Situation</th>
+<th scope="col">Command</th>
+<th scope="col">Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Changed, not committed</th>
+<td data-label="Command"><code>git restore &lt;file&gt;</code></td>
+<td data-label="Effect">Returns to the last staged or committed version; the discarded edits are lost</td>
+</tr>
+<tr>
+<th scope="row">Committed, not pushed</th>
+<td data-label="Command"><code>git reset --soft HEAD~1</code></td>
+<td data-label="Effect">Removes the commit and keeps the changes</td>
+</tr>
+<tr>
+<th scope="row">Already pushed</th>
+<td data-label="Command"><code>git revert HEAD</code></td>
+<td data-label="Effect">Adds a commit that undoes the last one; history is kept</td>
+</tr>
+<tr>
+<th scope="row">Work seems lost</th>
+<td data-label="Command"><code>git reflog</code></td>
+<td data-label="Effect">Lists recent positions, so committed work can often be recovered</td>
+</tr>
+</tbody>
+</table>
+<p>Stop if an AI proposes <code>--hard</code> or <code>--force</code>. Have it explain what would be lost first.</p>
+</section><section id="5-protect-secrets"><h2>5. Protect secrets</h2>
+<p>Add a <code>.gitignore</code> before your first push:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code class="language-gitignore">.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials*
+id_rsa*
+id_ed25519*
+</code></pre></div>
+<p>If a key has already been uploaded:</p>
+<ol>
+<li><strong>Revoke it at the provider immediately</strong> and issue a new one. Deleting the file is not enough, because the key stays in the history.</li>
+<li>Put the new key in <code>.env</code> and make sure <code>.gitignore</code> covers it.</li>
+<li>Check your bill and usage for activity that isn't yours.</li>
+</ol>
+<p>Keep notes, contracts, and résumés in private repositories. Making a public repository private later does not remove copies people already took.</p>
+</section><section id="6-change-things-safely-with-branches-and-prs"><h2>6. Change things safely with branches and PRs</h2>
+<ol>
+<li><strong>You:</strong> "Fix this on a branch and open a PR. Put <code>Fixes #2</code> in the description."</li>
+<li><strong>AI:</strong> creates the branch, commits, pushes, and opens the PR.</li>
+<li><strong>You:</strong> open <strong>Files changed</strong> and check that it matches your request.</li>
+<li><strong>You:</strong> comment on any line you don't like and ask the AI to address it.</li>
+<li><strong>You:</strong> "Merge it and delete the branch," or "Close the PR, delete the branch, and leave the live version alone."</li>
+</ol>
+</section><section id="7-give-the-ai-standing-rules"><h2>7. Give the AI standing rules</h2>
+<p>Put an <code>AGENTS.md</code> file at the top level of your repository. Many coding agents read it automatically, so you don't have to repeat yourself.</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code class="language-markdown"># Rules for AI agents
+
+## About this project
+One sentence. The home page is index.html, published at &lt;your URL&gt;.
+
+## Required
+1. Work on a branch. Never push directly to main.
+2. Open a PR that says what changed, how you verified it, and whether it
+   affects the live site.
+3. Merge only after I have reviewed it and told you to.
+4. Never upload keys, passwords, or .env files.
+5. Open the result in a real browser. Checking that files exist is not enough.
+
+## Don't
+- Don't change things I didn't mention.
+- Don't add dependencies without asking.
+- Don't use --force or --hard.
+
+## Preferences
+- Write descriptions in English.
+- Do one thing at a time.
+</code></pre></div>
+<p>To test it, start a new conversation and ask for one small change. If the AI skips the branch or PR, make that rule more specific.</p>
+</section><section id="8-build-on-someone-else-s-work"><h2>8. Build on someone else's work</h2>
+<ol>
+<li>Read the license.</li>
+<li>Click <strong>Fork</strong>.</li>
+<li>Make your changes on a branch.</li>
+<li>Say in the README where the project came from, and keep the original author's name and license.</li>
+<li>If the change would help others, read the project's <code>CONTRIBUTING</code> file and send a PR. Fixing a typo or translating a page counts.</li>
+</ol>
+</section><section id="start-today"><h2>Start today</h2>
+<ul>
+<li><strong>New to GitHub:</strong> paste a repository link into an AI and ask what it does, what you need, and whether you can use it.</li>
+<li><strong>Already have a project:</strong> write its <code>AGENTS.md</code>.</li>
+</ul>
+</section><section id="keep-learning"><h2>Keep learning</h2>
+<ul>
+<li><a href="https://docs.github.com/en/get-started">GitHub: Get started</a></li>
+<li><a href="https://learn.github.com/skills">GitHub Skills</a></li>
+<li><a href="https://learngitbranching.js.org">Learn Git Branching</a></li>
+<li><a href="https://git-scm.com/book/en/v2">Pro Git</a></li>
+<li><a href="https://choosealicense.com">Choose a License</a></li>
+<li><a href="https://agents.md">AGENTS.md</a></li>
+</ul>
+<p>GitHub's interface changes. Yari's handbook was last checked on December 22, 2026; where this page and GitHub differ, trust GitHub.</p>
+</section><section id="license"><h2>License</h2>
+<p>MIT. Copyright (c) 2026 亚里 (Yari-tuber). Keep that notice in any copy or adaptation.</p><details><summary>Full license text</summary><pre class="lic">MIT License
+
+Copyright (c) 2026 亚里 (Yari-tuber)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></section></main><script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const p=b.nextElementSibling;try{await navigator.clipboard.writeText(p.innerText.trim());b.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1800)}))</script></body></html>
